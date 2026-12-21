@@ -1,21 +1,9 @@
 import { Ornament, ThreeStripes } from "./Ornament";
 import { useI18n } from "@/i18n/useI18n";
-
-function isCjkOnly(label: string) {
-  return /[\u4e00-\u9fff]/.test(label) && !label.includes("·");
-}
+import { isCjk, navLinks } from "@/lib/nav";
 
 export function Footer() {
   const { t } = useI18n();
-
-  const navLinks = [
-    ["#story", t.nav.story],
-    ["#zhurong", t.nav.zhurong],
-    ["#editions", t.nav.editions],
-    ["#limited", t.nav.limited],
-    ["#runway", t.nav.runway],
-    ["#details", t.nav.details],
-  ] as const;
 
   const taglineParts = t.footer.tagline.split("祝融");
 
@@ -24,7 +12,11 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
         <div className="flex flex-col items-center text-center">
           <ThreeStripes size="lg" orientation="diagonal" />
-          <span className="mt-6 font-cjk text-2xl tracking-wide-cjk text-fg/20" lang="zh">
+          <span
+            className="mt-6 font-cjk text-2xl tracking-wide-cjk text-fg-subtle"
+            lang="zh"
+            aria-hidden="true"
+          >
             三三三
           </span>
           <p className="mt-6 font-body text-[10px] font-medium uppercase tracking-label text-fg-subtle">
@@ -52,12 +44,12 @@ export function Footer() {
               {t.footer.navigate}
             </p>
             <ul className="mt-4 space-y-2.5">
-              {navLinks.map(([href, label]) => (
+              {navLinks(t).map(({ href, label }) => (
                 <li key={href}>
                   <a
                     href={href}
                     className={`text-sm text-fg-muted transition-colors hover:text-fg ${
-                      isCjkOnly(label) ? "font-cjk tracking-wide-cjk" : "font-body"
+                      isCjk(label) ? "font-cjk tracking-wide-cjk" : "font-body"
                     }`}
                   >
                     {label}
@@ -104,7 +96,7 @@ export function Footer() {
           </p>
           <p className="font-body text-[10px] text-fg-subtle">{t.footer.serial}</p>
         </div>
-        <p className="mt-5 font-body text-[9px] tracking-wide text-fg-subtle/60 text-pretty sm:text-right">
+        <p className="mt-5 font-body text-[9px] tracking-wide text-fg-subtle text-pretty sm:text-right">
           {t.footer.lead}
         </p>
       </div>

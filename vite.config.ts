@@ -29,7 +29,27 @@ export default defineConfig(({ command }) => ({
   plugins: [
     tailwindcss(),
     tanstackStart(),
-    ...(command === "build" ? [nitro({ preset: nitroPreset })] : []),
+    ...(command === "build"
+      ? [
+          nitro({
+            preset: nitroPreset,
+            routeRules: {
+              "/**": {
+                headers: {
+                  "x-content-type-options": "nosniff",
+                  "referrer-policy": "strict-origin-when-cross-origin",
+                },
+              },
+              // Media filenames are not hashed: cache for a day, then refresh in the background.
+              "/media/**": {
+                headers: {
+                  "cache-control": "public, max-age=86400, stale-while-revalidate=604800",
+                },
+              },
+            },
+          }),
+        ]
+      : []),
     viteReact(),
   ],
 }));

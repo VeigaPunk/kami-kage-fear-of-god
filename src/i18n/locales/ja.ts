@@ -16,6 +16,11 @@ const ja: Messages = {
     closeMenu: "メニューを閉じる",
     lang: "言語",
   },
+  notFound: {
+    title: "アーカイブにありません",
+    body: "お探しのページは見つかりませんでした。",
+    cta: "Kami Kage に戻る",
+  },
   hero: {
     eyebrow: "スペシャルプロジェクト · コンセプト",
     title: "Kami Kage",

@@ -1,5 +1,5 @@
 import { Ornament, ThreeStripes } from "./Ornament";
-import { media } from "@/lib/assets";
+import { Picture } from "./Picture";
 import { useI18n } from "@/i18n/useI18n";
 
 export function Editions() {
@@ -13,7 +13,7 @@ export function Editions() {
       tag: t.editions.leatherTag,
       material: t.editions.leatherMaterial,
       description: t.editions.leatherDesc,
-      image: media("leather.jpg"),
+      image: "leather" as const,
       specs: t.editions.leatherSpecs,
       cta: t.editions.leatherCta,
     },
@@ -24,7 +24,7 @@ export function Editions() {
       tag: t.editions.knitTag,
       material: t.editions.knitMaterial,
       description: t.editions.knitDesc,
-      image: media("knit.jpg"),
+      image: "knit" as const,
       specs: t.editions.knitSpecs,
       cta: t.editions.knitCta,
     },
@@ -52,11 +52,10 @@ export function Editions() {
           {editions.map((item) => (
             <article key={item.id} className="group flex flex-col bg-bg-elevated shadow-border">
               <div className="relative aspect-[5/4] overflow-hidden bg-bg-soft">
-                <img
-                  src={item.image}
+                <Picture
+                  name={item.image}
                   alt={item.name}
-                  loading="lazy"
-                  decoding="async"
+                  sizes="(min-width: 80rem) 38rem, (min-width: 64rem) 47vw, 100vw"
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                 />
                 <div className="absolute left-0 top-0 flex">

@@ -1,5 +1,10 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import appCss from "../styles.css?url";
+import bodyFont from "@/assets/fonts/dm-sans-latin-opsz-normal.woff2?url";
+import displayFont from "@/assets/fonts/cormorant-garamond-latin-400-normal.woff2?url";
+import { NotFound } from "@/components/NotFound";
+import { I18nProvider } from "@/i18n/I18nProvider";
+import { useI18n } from "@/i18n/useI18n";
 import { asset } from "@/lib/assets";
 
 const SITE_URL = "https://veigapunk.github.io/kami-kage-fear-of-god/";
@@ -55,26 +60,19 @@ export const Route = createRootRoute({
     links: [
       { rel: "canonical", href: SITE_URL },
       { rel: "icon", href: asset("favicon.svg"), type: "image/svg+xml" },
+      ...[bodyFont, displayFont].map((href) => ({
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href,
+        crossOrigin: "anonymous" as const,
+      })),
       { rel: "stylesheet", href: appCss },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      {
-        rel: "preconnect",
-        href: "https://fonts.gstatic.com",
-        crossOrigin: "anonymous",
-      },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap",
-      },
-      {
-        // CJK subset: only the glyphs this site renders (一二三四影火祝融鞄鞋)
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600&text=%E4%B8%80%E4%BA%8C%E4%B8%89%E5%9B%9B%E5%BD%B1%E7%81%AB%E7%A5%9D%E8%9E%8D%E9%9E%84%E9%9E%8B&display=swap",
-      },
     ],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }],
   }),
   component: RootDocument,
+  notFoundComponent: NotFound,
 });
 
 function RootDocument() {
@@ -84,15 +82,25 @@ function RootDocument() {
         <HeadContent />
       </head>
       <body className="min-h-dvh bg-bg text-fg antialiased">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-fg focus:px-4 focus:py-2 focus:font-body focus:text-xs focus:uppercase focus:tracking-label focus:text-fg-inverse"
-        >
-          Skip to content
-        </a>
-        <Outlet />
+        <I18nProvider>
+          <SkipLink />
+          <Outlet />
+        </I18nProvider>
         <Scripts />
       </body>
     </html>
+  );
+}
+
+function SkipLink() {
+  const { t } = useI18n();
+
+  return (
+    <a
+      href="#main"
+      className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-fg focus:px-4 focus:py-2 focus:font-body focus:text-xs focus:uppercase focus:tracking-label focus:text-fg-inverse"
+    >
+      {t.skip}
+    </a>
   );
 }

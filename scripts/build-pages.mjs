@@ -40,11 +40,11 @@ if (!handler?.fetch) {
   process.exit(1);
 }
 
-async function render(pathname) {
+async function render(pathname, expectedStatus = 200) {
   const url = `https://veigapunk.github.io${base.replace(/\/$/, "")}${pathname === "/" ? "/" : pathname}`;
   const res = await handler.fetch(new Request(url));
   const html = await res.text();
-  if (res.status >= 500 || !html.includes("Kami Kage")) {
+  if (res.status !== expectedStatus || !html.includes("Kami Kage")) {
     console.error(
       `[build-pages] render ${pathname} failed status=${res.status} len=${html.length}`,
     );
@@ -55,8 +55,7 @@ async function render(pathname) {
 
 console.log("[build-pages] SSR-rendering / …");
 const indexHtml = await render("/");
-// SPA fallback for unknown paths on GitHub Pages
-const notFoundHtml = indexHtml;
+const notFoundHtml = await render("/404", 404);
 
 // Ensure media + assets land in Pages artifact root
 if (existsSync(outDir)) rmSync(outDir, { recursive: true, force: true });
@@ -67,6 +66,13 @@ writeFileSync(join(outDir, "404.html"), notFoundHtml);
 
 // GitHub Pages project sites need no .nojekyll for most assets; still useful
 writeFileSync(join(outDir, ".nojekyll"), "");
+
+// Vercel watches every branch and would fail on gh-pages, which has no package.json.
+// It reads this setting from the branch being pushed, so it has to ship in the output.
+writeFileSync(
+  join(outDir, "vercel.json"),
+  JSON.stringify({ git: { deploymentEnabled: false } }, null, 2) + "\n",
+);
 
 console.log("[build-pages] wrote", outDir);
 console.log("[build-pages] index.html bytes", readFileSync(join(outDir, "index.html")).length);

@@ -16,6 +16,11 @@ const ptBR: Messages = {
     closeMenu: "Fechar menu",
     lang: "Idioma",
   },
+  notFound: {
+    title: "Fora do arquivo",
+    body: "Não encontramos a página que você procura.",
+    cta: "Voltar para Kami Kage",
+  },
   hero: {
     eyebrow: "Projeto Especial · Conceito",
     title: "Kami Kage",

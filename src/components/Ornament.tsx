@@ -5,6 +5,12 @@ type OrnamentProps = {
   className?: string;
 };
 
+const STRIPES = {
+  horizontal: { sm: "h-[2px] w-5", md: "h-[2.5px] w-7", lg: "h-[3px] w-10" },
+  diagonal: { sm: "h-5 w-[2px]", md: "h-7 w-[2.5px]", lg: "h-10 w-[3px]" },
+};
+const STRIPE_GAP = { sm: "gap-[3px]", md: "gap-1", lg: "gap-1.5" };
+
 /** Three parallel marks — the adidas stripe language, refined. */
 export function ThreeStripes({
   tone = "light",
@@ -13,54 +19,21 @@ export function ThreeStripes({
   size = "md",
 }: {
   tone?: Tone;
-  orientation?: "horizontal" | "vertical" | "diagonal";
+  orientation?: "horizontal" | "diagonal";
   className?: string;
   size?: "sm" | "md" | "lg";
 }) {
-  const bar = tone === "dark" ? "bg-fg-inverse/70" : "bg-fg";
-
-  const gap = size === "sm" ? "gap-[3px]" : size === "lg" ? "gap-1.5" : "gap-1";
-  const thick = size === "sm" ? "h-[2px] w-5" : size === "lg" ? "h-[3px] w-10" : "h-[2.5px] w-7";
-  const thickV = size === "sm" ? "w-[2px] h-5" : size === "lg" ? "w-[3px] h-10" : "w-[2.5px] h-7";
-
-  if (orientation === "vertical") {
-    return (
-      <span
-        className={`inline-flex flex-col ${gap} ${className}`}
-        aria-hidden="true"
-        title="Three stripes"
-      >
-        <span className={`${thickV} ${bar}`} />
-        <span className={`${thickV} ${bar}`} />
-        <span className={`${thickV} ${bar}`} />
-      </span>
-    );
-  }
-
-  if (orientation === "diagonal") {
-    return (
-      <span
-        className={`inline-flex ${gap} ${className}`}
-        aria-hidden="true"
-        title="Three stripes"
-        style={{ transform: "skewX(-18deg)" }}
-      >
-        <span className={`${thickV} ${bar}`} />
-        <span className={`${thickV} ${bar}`} />
-        <span className={`${thickV} ${bar}`} />
-      </span>
-    );
-  }
+  const stripe = `${STRIPES[orientation][size]} ${tone === "dark" ? "bg-fg-inverse/70" : "bg-fg"}`;
+  const layout = orientation === "diagonal" ? "-skew-x-[18deg]" : "flex-col";
 
   return (
     <span
-      className={`inline-flex flex-col ${gap} ${className}`}
+      className={`inline-flex shrink-0 ${layout} ${STRIPE_GAP[size]} ${className}`}
       aria-hidden="true"
-      title="Three stripes"
     >
-      <span className={`${thick} ${bar}`} />
-      <span className={`${thick} ${bar}`} />
-      <span className={`${thick} ${bar}`} />
+      <span className={stripe} />
+      <span className={stripe} />
+      <span className={stripe} />
     </span>
   );
 }
@@ -103,7 +76,6 @@ export function SanSeal({
     <div
       className={`inline-flex flex-col items-center justify-center gap-1.5 border ${sizes[size]} ${border}`}
       aria-hidden="true"
-      title="三 · Three Stripes"
     >
       <ThreeStripes tone={tone} size="sm" orientation="diagonal" />
       <span className={`font-cjk font-medium leading-none ${text[size]}`}>三</span>

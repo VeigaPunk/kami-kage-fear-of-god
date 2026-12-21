@@ -1,26 +1,17 @@
-import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { ThreeStripes } from "./Ornament";
 import { useI18n } from "@/i18n/useI18n";
 import { LOCALE_META, type Locale } from "@/i18n/types";
-
-function isCjk(label: string) {
-  return /[\u4e00-\u9fff]/.test(label) && !label.includes("·");
-}
+import { isCjk, navLinks } from "@/lib/nav";
 
 export function SiteNav() {
   const { t, locale, setLocale, locales } = useI18n();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
-  const links = [
-    { href: "#story", label: t.nav.story },
-    { href: "#zhurong", label: t.nav.zhurong },
-    { href: "#editions", label: t.nav.editions },
-    { href: "#limited", label: t.nav.limited },
-    { href: "#runway", label: t.nav.runway },
-    { href: "#details", label: t.nav.details },
-  ];
+  const links = navLinks(t);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -30,9 +21,22 @@ export function SiteNav() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const close = () => setOpen(false);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      close();
+      menuButton.current?.focus();
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    // The menu is hidden from `lg` up; close it there so the page can scroll again.
+    desktop.addEventListener("change", close);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+      desktop.removeEventListener("change", close);
     };
   }, [open]);
 
@@ -44,12 +48,11 @@ export function SiteNav() {
       <select
         value={locale}
         onChange={(e) => setLocale(e.target.value as Locale)}
-        className={`appearance-none border bg-transparent py-2 pl-2.5 pr-7 font-body text-[10px] font-medium uppercase tracking-label outline-none ${
+        className={`appearance-none border bg-transparent py-2 pl-2.5 pr-7 font-body text-[10px] font-medium uppercase tracking-label transition-colors ${
           light
             ? "border-border text-fg-muted hover:text-fg"
             : "border-fg-inverse/25 text-fg-inverse/70 hover:text-fg-inverse"
         }`}
-        aria-label={t.nav.lang}
       >
         {locales.map((code) => (
           <option key={code} value={code} className="bg-bg text-fg">
@@ -57,6 +60,13 @@ export function SiteNav() {
           </option>
         ))}
       </select>
+      <ChevronDown
+        className={`pointer-events-none absolute right-2 h-3 w-3 ${
+          light ? "text-fg-muted" : "text-fg-inverse/70"
+        }`}
+        strokeWidth={1.5}
+        aria-hidden="true"
+      />
     </label>
   );
 
@@ -95,7 +105,7 @@ export function SiteNav() {
             <a
               key={link.href}
               href={link.href}
-              className={`font-body text-[10px] font-medium transition-colors hover:opacity-100 ${
+              className={`font-body text-[10px] font-medium transition-colors ${
                 isCjk(link.label)
                   ? "font-cjk text-[13px] tracking-wide-cjk"
                   : "uppercase tracking-label"
@@ -120,12 +130,14 @@ export function SiteNav() {
             {t.nav.explore}
           </a>
           <button
+            ref={menuButton}
             type="button"
             className={`inline-flex h-11 w-11 items-center justify-center lg:hidden ${
               light ? "border border-border text-fg" : "border border-fg-inverse/25 text-fg-inverse"
             }`}
             aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={open}
+            aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
           >
             {open ? (
@@ -138,7 +150,10 @@ export function SiteNav() {
       </div>
 
       {open && (
-        <div className="border-t border-border bg-bg lg:hidden">
+        <div
+          id="mobile-menu"
+          className="max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-t border-border bg-bg lg:hidden"
+        >
           <nav className="flex flex-col px-5 py-2" aria-label="Primary">
             {links.map((link) => (
               <a

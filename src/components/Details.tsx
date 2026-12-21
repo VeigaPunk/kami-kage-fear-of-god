@@ -36,7 +36,7 @@ export function Details() {
 
         {/* tablet+ table */}
         <div
-          className="mt-14 hidden overflow-x-auto focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-fg sm:block"
+          className="mt-14 hidden overflow-x-auto sm:block"
           role="region"
           aria-label={t.details.tableAria}
           tabIndex={0}
@@ -74,19 +74,7 @@ export function Details() {
                     {row.label}
                   </th>
                   <td className="py-6 pr-4 align-top font-body text-base tracking-normal text-fg sm:text-lg">
-                    {row.leather.includes("三") ||
-                    row.leather.includes("Zhu") ||
-                    row.leather.includes("Three") ? (
-                      <span
-                        className={
-                          row.leather.includes("三") ? "font-cjk text-[1.05em]" : undefined
-                        }
-                      >
-                        {row.leather}
-                      </span>
-                    ) : (
-                      row.leather
-                    )}
+                    {row.leather}
                   </td>
                   <td className="py-6 align-top font-body text-base tracking-normal text-fg sm:text-lg">
                     {row.knit}
@@ -119,7 +107,7 @@ export function Details() {
               {card.mark === "stripes" ? (
                 <ThreeStripes size="md" orientation="diagonal" />
               ) : (
-                <span className="font-cjk text-2xl text-fg/25" lang="zh">
+                <span className="font-cjk text-2xl text-fg/25" lang="zh" aria-hidden="true">
                   {card.mark}
                 </span>
               )}

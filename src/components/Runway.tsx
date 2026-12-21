@@ -57,8 +57,8 @@ export function Runway() {
               className="h-full w-full object-cover"
               controls
               playsInline
-              poster={media("leather.jpg")}
-              preload="metadata"
+              poster={media("runway-poster.jpg")}
+              preload="none"
             >
               <source src={media("runway.webm")} type="video/webm" />
               <source src={media("runway.mp4")} type="video/mp4" />
