@@ -99,6 +99,12 @@
     outline: 2px solid currentColor;
     outline-offset: 3px;
   }
+
+  /* A video fills its clipped frame, so its ring has to sit inside. */
+  video:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+  }
 }
 
 @layer utilities {
