@@ -48,7 +48,8 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    void load(detectLocale());
+    const detected = detectLocale();
+    if (detected !== DEFAULT_LOCALE) void load(detected);
   }, [load]);
 
   useEffect(() => {
