@@ -56,6 +56,10 @@ async function render(pathname, expectedStatus = 200) {
 console.log("[build-pages] SSR-rendering / …");
 const indexHtml = await render("/");
 const notFoundHtml = await render("/404", 404);
+if (!notFoundHtml.includes('content="noindex"') || notFoundHtml.includes('rel="canonical"')) {
+  console.error("[build-pages] 404 page must be noindex and have no canonical link");
+  process.exit(1);
+}
 
 // Ensure media + assets land in Pages artifact root
 if (existsSync(outDir)) rmSync(outDir, { recursive: true, force: true });
