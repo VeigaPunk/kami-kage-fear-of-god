@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { I18nProvider } from "@/i18n/I18nProvider";
 import { SiteNav } from "@/components/SiteNav";
 import { Hero } from "@/components/Hero";
 import { Story } from "@/components/Story";
@@ -13,6 +12,10 @@ import { Footer } from "@/components/Footer";
 
 export const Route = createFileRoute("/")({
   component: Home,
+  // The markup is identical for every visitor, so let Vercel's CDN hold it until the next deploy.
+  headers: () => ({
+    "cache-control": "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800",
+  }),
 });
 
 function Home() {
@@ -42,20 +45,18 @@ function Home() {
   }, []);
 
   return (
-    <I18nProvider>
-      <div className="min-h-dvh">
-        <SiteNav />
-        <main id="main">
-          <Hero />
-          <Story />
-          <ZhuRong />
-          <Editions />
-          <LimitedSet />
-          <Runway />
-          <Details />
-        </main>
-        <Footer />
-      </div>
-    </I18nProvider>
+    <div className="min-h-dvh">
+      <SiteNav />
+      <main id="main">
+        <Hero />
+        <Story />
+        <ZhuRong />
+        <Editions />
+        <LimitedSet />
+        <Runway />
+        <Details />
+      </main>
+      <Footer />
+    </div>
   );
 }

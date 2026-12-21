@@ -16,6 +16,11 @@ const de: Messages = {
     closeMenu: "Menü schließen",
     lang: "Sprache",
   },
+  notFound: {
+    title: "Nicht im Archiv",
+    body: "Die gesuchte Seite wurde nicht gefunden.",
+    cta: "Zurück zu Kami Kage",
+  },
   hero: {
     eyebrow: "Special Project · Konzept",
     title: "Kami Kage",

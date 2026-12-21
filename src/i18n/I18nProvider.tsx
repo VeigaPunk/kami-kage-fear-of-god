@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   DEFAULT_LOCALE,
   LOCALE_META,
@@ -9,67 +9,67 @@ import {
 } from "./types";
 import { I18nContext, type I18nValue } from "./context";
 import en from "./locales/en";
-import ja from "./locales/ja";
-import zhCN from "./locales/zh-CN";
-import ms from "./locales/ms";
-import ptBR from "./locales/pt-BR";
-import de from "./locales/de";
 
-const catalogs: Record<Locale, Messages> = {
-  en,
-  ja,
-  "zh-CN": zhCN,
-  ms,
-  "pt-BR": ptBR,
-  de,
+/** English is bundled because it is what the server renders; the rest load on demand. */
+const loaders: Record<Locale, () => Promise<Messages>> = {
+  en: () => Promise.resolve(en),
+  ja: () => import("./locales/ja").then((m) => m.default),
+  "zh-CN": () => import("./locales/zh-CN").then((m) => m.default),
+  ms: () => import("./locales/ms").then((m) => m.default),
+  "pt-BR": () => import("./locales/pt-BR").then((m) => m.default),
+  de: () => import("./locales/de").then((m) => m.default),
 };
 
-function readInitialLocale(): Locale {
-  if (typeof window === "undefined") return DEFAULT_LOCALE;
+function detectLocale(): Locale {
   try {
-    const stored = localStorage.getItem(STORAGE_KEY) as Locale | null;
-    if (stored && (LOCALES as readonly string[]).includes(stored)) return stored;
+    const stored = localStorage.getItem(STORAGE_KEY);
+    const match = LOCALES.find((code) => code === stored);
+    if (match) return match;
   } catch {
-    /* ignore */
+    /* storage can be blocked */
   }
-  const nav = navigator.language || "";
-  if (nav.startsWith("ja")) return "ja";
-  if (nav.startsWith("zh")) return "zh-CN";
-  if (nav.startsWith("ms") || nav.toLowerCase().includes("sg")) return "ms";
-  if (nav.startsWith("pt")) return "pt-BR";
-  if (nav.startsWith("de")) return "de";
-  return DEFAULT_LOCALE;
+  const language = navigator.language.split("-")[0];
+  return LOCALES.find((code) => code.split("-")[0] === language) ?? DEFAULT_LOCALE;
 }
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE);
+  const [{ locale, t }, setCatalog] = useState({ locale: DEFAULT_LOCALE, t: en });
+  const requested = useRef<Locale>(DEFAULT_LOCALE);
+
+  const load = useCallback(async (next: Locale) => {
+    requested.current = next;
+    try {
+      const messages = await loaders[next]();
+      // Drop the result if another language was picked while this one loaded.
+      if (requested.current === next) setCatalog({ locale: next, t: messages });
+    } catch {
+      /* offline or stale deploy: stay in the current language */
+    }
+  }, []);
 
   useEffect(() => {
-    setLocaleState(readInitialLocale());
-  }, []);
+    void load(detectLocale());
+  }, [load]);
 
   useEffect(() => {
     document.documentElement.lang = LOCALE_META[locale].htmlLang;
-    try {
-      localStorage.setItem(STORAGE_KEY, locale);
-    } catch {
-      /* ignore */
-    }
   }, [locale]);
 
-  const setLocale = useCallback((next: Locale) => {
-    setLocaleState(next);
-  }, []);
+  const setLocale = useCallback(
+    (next: Locale) => {
+      try {
+        localStorage.setItem(STORAGE_KEY, next);
+      } catch {
+        /* storage can be blocked */
+      }
+      void load(next);
+    },
+    [load],
+  );
 
   const value = useMemo<I18nValue>(
-    () => ({
-      locale,
-      setLocale,
-      t: catalogs[locale],
-      meta: LOCALE_META[locale],
-      locales: LOCALES,
-    }),
-    [locale, setLocale],
+    () => ({ locale, setLocale, t, meta: LOCALE_META[locale], locales: LOCALES }),
+    [locale, setLocale, t],
   );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;

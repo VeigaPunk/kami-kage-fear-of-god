@@ -1,62 +1,64 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { Ornament, ThreeStripes } from "./Ornament";
-import { media } from "@/lib/assets";
+import { Picture } from "./Picture";
 import { useI18n } from "@/i18n/useI18n";
+import { media } from "@/lib/assets";
+import { useInView, useReducedMotion } from "@/lib/motion";
 
 export function Hero() {
   const { t } = useI18n();
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(false);
+  // Null until the visitor uses the button; their choice then outranks the motion setting.
+  const [choice, setChoice] = useState<"play" | "pause" | null>(null);
+  const inView = useInView(videoRef);
+  const reducedMotion = useReducedMotion();
+  const wanted = choice ? choice === "play" : !reducedMotion;
 
+  // Started from here rather than with `autoplay`, so reduced-motion visitors never
+  // download the film and it stops decoding once scrolled out of view.
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const apply = () => {
-      if (mq.matches) {
-        v.pause();
-        setPlaying(false);
-      } else {
-        v.play().catch(() => {});
-        setPlaying(true);
-      }
-    };
-    apply();
-    mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
-  }, []);
+    if (inView && wanted) v.play().catch(() => {});
+    else v.pause();
+  }, [inView, wanted]);
 
   const toggleVideo = () => {
     const v = videoRef.current;
     if (!v) return;
-    if (v.paused) {
-      v.play().catch(() => {});
-      setPlaying(true);
-    } else {
-      v.pause();
-      setPlaying(false);
-    }
+    setChoice(v.paused ? "play" : "pause");
+    if (v.paused) v.play().catch(() => {});
+    else v.pause();
   };
 
   return (
     <section id="top" className="relative min-h-dvh overflow-hidden bg-bg-ink text-fg-inverse">
       <div className="absolute inset-0">
-        <video
-          ref={videoRef}
-          className="h-full w-full object-cover opacity-55"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="none"
-          poster={media("leather.jpg")}
-          aria-hidden="true"
-          tabIndex={-1}
-        >
-          <source src={media("runway.webm")} type="video/webm" />
-          <source src={media("runway.mp4")} type="video/mp4" />
-        </video>
+        <div className="relative h-full w-full opacity-55" aria-hidden="true">
+          <Picture
+            name="leather"
+            alt=""
+            priority
+            sizes="max(100vw, 184vh)"
+            className="h-full w-full object-cover outline-none"
+          />
+          <video
+            ref={videoRef}
+            className="absolute inset-0 h-full w-full object-cover"
+            muted
+            loop
+            playsInline
+            preload="none"
+            tabIndex={-1}
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+          >
+            <source src={media("hero.webm")} type='video/webm; codecs="av01.0.05M.08"' />
+            <source src={media("hero.mp4")} type="video/mp4" />
+          </video>
+        </div>
         <div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(10_10_10)_0%,rgb(10_10_10/0.55)_42%,rgb(10_10_10/0.35)_100%)]" />
       </div>
 
@@ -69,13 +71,16 @@ export function Hero() {
       </div>
 
       <div className="relative mx-auto flex min-h-dvh max-w-7xl flex-col justify-end px-5 pb-16 pt-32 sm:px-8 sm:pb-20 lg:px-10 lg:pb-24">
-        <div className="reveal flex items-center gap-4">
+        <div className="reveal flex items-center gap-3 sm:gap-4">
           <ThreeStripes tone="dark" size="sm" orientation="diagonal" />
-          <span className="h-px w-6 bg-fg-inverse/25" />
-          <span className="font-cjk text-sm tracking-wide-cjk text-fg-inverse/50" lang="zh">
+          <span className="h-px w-4 shrink-0 bg-fg-inverse/25 sm:w-6" />
+          <span
+            className="whitespace-nowrap font-cjk text-sm tracking-wide-cjk text-fg-inverse/50"
+            lang="zh"
+          >
             祝融
           </span>
-          <span className="h-px w-6 bg-fg-inverse/25" />
+          <span className="h-px w-4 shrink-0 bg-fg-inverse/25 sm:w-6" />
           <p className="font-body text-[10px] font-medium uppercase tracking-label text-fg-inverse/55">
             {t.hero.eyebrow}
           </p>

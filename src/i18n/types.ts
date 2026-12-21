@@ -29,6 +29,11 @@ export type Messages = {
     closeMenu: string;
     lang: string;
   };
+  notFound: {
+    title: string;
+    body: string;
+    cta: string;
+  };
   hero: {
     eyebrow: string;
     title: string;

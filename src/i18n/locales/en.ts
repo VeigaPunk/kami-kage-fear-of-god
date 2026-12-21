@@ -16,6 +16,11 @@ const en: Messages = {
     closeMenu: "Close menu",
     lang: "Language",
   },
+  notFound: {
+    title: "Not in the archive",
+    body: "This page left no shadow. The set is waiting where you began.",
+    cta: "Return to Kami Kage",
+  },
   hero: {
     eyebrow: "Special Project · Concept",
     title: "Kami Kage",

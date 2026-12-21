@@ -39,7 +39,18 @@ the site into static files and publishes the `gh-pages` branch.
 
 - Site: https://veigapunk.github.io/kami-kage-fear-of-god/
 - Source branch: `gh-pages` (root)
+- The build ships a `vercel.json` that turns Vercel off for `gh-pages`, which
+  holds built files only
 - Manual re-run: Actions → **Deploy to GitHub Pages** → **Run workflow**
+
+## Media and fonts
+
+- `public/media/<name>.jpg` is the fallback; `<name>-<width>.avif` are the sizes
+  listed in `src/components/Picture.tsx`. Regenerate the AVIFs when a JPEG changes.
+- `hero.webm` (AV1) and `hero.mp4` are lighter, silent encodes of `runway.mp4` for
+  the hero background. The Runway section plays the full-quality files.
+- Fonts live in `src/assets/fonts` (SIL OFL 1.1). The Noto Serif JP file holds only
+  一二三四影火祝融鞄鞋, so a new brand glyph needs a new subset.
 
 ## Concept
 
@@ -51,7 +62,3 @@ the site into static files and publishes the `gh-pages` branch.
 | 祝融          | Zhu Rong — fire sovereign |
 
 Not an official adidas or Fear of God product page — editorial concept exploration.
-
----
-
-_Last push: 2026-08-05 — fixed leather product photo + GitHub Pages_

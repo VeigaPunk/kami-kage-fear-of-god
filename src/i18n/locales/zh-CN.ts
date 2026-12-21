@@ -16,6 +16,11 @@ const zhCN: Messages = {
     closeMenu: "关闭菜单",
     lang: "语言",
   },
+  notFound: {
+    title: "档案中没有此页",
+    body: "找不到您要访问的页面。",
+    cta: "返回 Kami Kage",
+  },
   hero: {
     eyebrow: "特别企划 · 概念",
     title: "Kami Kage",

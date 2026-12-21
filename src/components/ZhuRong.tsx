@@ -56,7 +56,9 @@ export function ZhuRong() {
             <ThreeStripes size="lg" orientation="diagonal" />
             <p className="font-body text-[10px] uppercase tracking-label text-fg-subtle">adidas</p>
           </div>
-          <span className="font-display text-2xl text-fg-subtle/40">→</span>
+          <span className="font-display text-2xl text-fg-subtle/40" aria-hidden="true">
+            →
+          </span>
           <div className="flex flex-col items-center gap-2">
             <span className="font-cjk text-4xl leading-none text-fg" lang="zh">
               三
@@ -65,7 +67,9 @@ export function ZhuRong() {
               {t.zhurong.kanjiThree}
             </p>
           </div>
-          <span className="font-display text-2xl text-fg-subtle/40">→</span>
+          <span className="font-display text-2xl text-fg-subtle/40" aria-hidden="true">
+            →
+          </span>
           <div className="flex flex-col items-center gap-2">
             <span className="font-cjk text-2xl leading-none tracking-wide-cjk text-fg" lang="zh">
               三三三
@@ -106,6 +110,7 @@ export function ZhuRong() {
               <p
                 className="mt-5 font-cjk text-4xl leading-none tracking-wide-cjk text-fg/20 sm:text-5xl"
                 lang="zh"
+                aria-hidden="true"
               >
                 三
               </p>

@@ -1,27 +1,32 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Ornament, ThreeStripes } from "./Ornament";
-import { media } from "@/lib/assets";
+import { Picture } from "./Picture";
 import { useI18n } from "@/i18n/useI18n";
+import { useInView, useReducedMotion } from "@/lib/motion";
 
 const TOTAL = 333;
 
 /** Isolated so the 120ms ticker re-renders only the digits, not the section. */
 function SerialNumber() {
+  const ref = useRef<HTMLSpanElement>(null);
   const [serial, setSerial] = useState(1);
+  const inView = useInView(ref);
+  const reducedMotion = useReducedMotion();
+  const ticking = inView && !reducedMotion;
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!ticking) return;
     const id = window.setInterval(() => {
       setSerial((n) => (n >= TOTAL ? 1 : n + 1));
     }, 120);
     return () => window.clearInterval(id);
-  }, []);
+  }, [ticking]);
 
   return (
-    <>
+    <span ref={ref}>
       <span className="text-fg-inverse/30">#</span>
       {String(serial).padStart(3, "0")}
-    </>
+    </span>
   );
 }
 
@@ -35,11 +40,14 @@ export function LimitedSet() {
           <div className="lg:col-span-5">
             <div className="flex items-center gap-3">
               <ThreeStripes tone="dark" size="sm" orientation="diagonal" />
-              <span className="h-px w-6 bg-fg-inverse/20" />
-              <span className="font-cjk text-sm tracking-wide-cjk text-fg-inverse/65" lang="zh">
+              <span className="h-px w-6 shrink-0 bg-fg-inverse/20" />
+              <span
+                className="whitespace-nowrap font-cjk text-sm tracking-wide-cjk text-fg-inverse/65"
+                lang="zh"
+              >
                 祝融
               </span>
-              <span className="h-px w-6 bg-fg-inverse/20" />
+              <span className="h-px w-6 shrink-0 bg-fg-inverse/20" />
               <p className="font-body text-[10px] font-medium uppercase tracking-label text-fg-inverse/65">
                 {t.limited.kicker}
               </p>
@@ -47,7 +55,7 @@ export function LimitedSet() {
 
             <h2 className="mt-5 font-display text-4xl tracking-display text-balance sm:text-5xl lg:text-[3.5rem]">
               {t.limited.titleBefore}{" "}
-              <span className="font-cjk not-italic" lang="zh">
+              <span className="whitespace-nowrap font-cjk not-italic" lang="zh">
                 三三三
               </span>{" "}
               {t.limited.titleAfter}
@@ -82,6 +90,7 @@ export function LimitedSet() {
                   <span
                     className="font-cjk text-xl leading-none tracking-wide-cjk text-fg-inverse/80"
                     lang="zh"
+                    role="img"
                     aria-label={t.limited.sealAria}
                   >
                     三
@@ -102,7 +111,7 @@ export function LimitedSet() {
                   key={line}
                   className="flex items-baseline gap-4 border-b border-fg-inverse/10 py-4 font-body text-sm text-fg-inverse/75"
                 >
-                  <span className="font-cjk text-xs text-fg-inverse/30">
+                  <span className="font-cjk text-xs text-fg-inverse/30" aria-hidden="true">
                     {["一", "二", "三", "四"][i]}
                   </span>
                   {line}
@@ -113,11 +122,10 @@ export function LimitedSet() {
 
           <div className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
             <figure className="overflow-hidden border border-fg-inverse/10 sm:col-span-2">
-              <img
-                src={media("set-pairing.jpg")}
+              <Picture
+                name="set-pairing"
+                sizes="(min-width: 80rem) 43rem, (min-width: 64rem) 55vw, 100vw"
                 alt={t.limited.setAlt}
-                loading="lazy"
-                decoding="async"
                 className="aspect-[16/10] w-full object-cover"
               />
               <figcaption className="flex items-center justify-between border-t border-fg-inverse/10 px-5 py-4">
@@ -128,11 +136,10 @@ export function LimitedSet() {
               </figcaption>
             </figure>
             <figure className="overflow-hidden border border-fg-inverse/10">
-              <img
-                src={media("leather.jpg")}
+              <Picture
+                name="leather"
+                sizes="(min-width: 80rem) 36rem, (min-width: 64rem) 47vw, (min-width: 40rem) 88vw, 175vw"
                 alt={t.limited.leatherAlt}
-                loading="lazy"
-                decoding="async"
                 className="aspect-square w-full object-cover"
               />
               <figcaption className="border-t border-fg-inverse/10 px-4 py-3 font-body text-[10px] uppercase tracking-label text-fg-inverse/65">
@@ -140,11 +147,10 @@ export function LimitedSet() {
               </figcaption>
             </figure>
             <figure className="overflow-hidden border border-fg-inverse/10">
-              <img
-                src={media("randoseru.jpg")}
+              <Picture
+                name="randoseru"
+                sizes="(min-width: 80rem) 32rem, (min-width: 64rem) 41vw, (min-width: 40rem) 74vw, 149vw"
                 alt={t.limited.bagAlt}
-                loading="lazy"
-                decoding="async"
                 className="aspect-square w-full object-cover"
               />
               <figcaption className="border-t border-fg-inverse/10 px-4 py-3 font-body text-[10px] uppercase tracking-label text-fg-inverse/65">

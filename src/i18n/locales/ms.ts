@@ -16,6 +16,11 @@ const ms: Messages = {
     closeMenu: "Tutup menu",
     lang: "Bahasa",
   },
+  notFound: {
+    title: "Tiada dalam arkib",
+    body: "Halaman yang anda cari tidak ditemui.",
+    cta: "Kembali ke Kami Kage",
+  },
   hero: {
     eyebrow: "Projek Khas · Konsep",
     title: "Kami Kage",
