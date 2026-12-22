@@ -144,7 +144,7 @@ const ptBR: Messages = {
     tableAria: "Especificações Kami Kage",
     spec: "Espec",
     colLeather: "Couro · 三三三",
-    colKnit: "Knit",
+    colKnit: "Malha",
     rows: [
       { label: "Modelo", leather: "Kami Kage Leather", knit: "Kami Kage Knit" },
       {
@@ -163,7 +163,7 @@ const ptBR: Messages = {
         knit: "Cinta cruzada com relevo",
       },
       {
-        label: "Midsole",
+        label: "Entressola",
         leather: "Solado unitário + ar translúcido",
         knit: "Solado unitário + ar translúcido",
       },

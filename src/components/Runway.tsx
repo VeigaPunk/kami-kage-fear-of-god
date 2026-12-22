@@ -2,6 +2,9 @@ import { Ornament, ThreeStripes } from "./Ornament";
 import { media } from "@/lib/assets";
 import { useI18n } from "@/i18n/useI18n";
 
+// Without any poster, Chrome paints an opaque grey panel over the still.
+const CLEAR_POSTER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E";
+
 export function Runway() {
   const { t } = useI18n();
 
@@ -53,11 +56,19 @@ export function Runway() {
 
         <div className="mt-14 overflow-hidden bg-bg-ink shadow-border">
           <div className="relative aspect-video w-full">
+            {/* Browsers download a video's own `poster` at page load, so the still sits behind it. */}
+            <img
+              src={media("runway-poster.jpg")}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover outline-none"
+            />
             <video
-              className="h-full w-full object-cover"
+              className="relative h-full w-full object-cover"
               controls
               playsInline
-              poster={media("runway-poster.jpg")}
+              poster={CLEAR_POSTER}
               preload="none"
             >
               <source src={media("runway.webm")} type="video/webm" />

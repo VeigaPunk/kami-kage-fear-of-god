@@ -28,8 +28,12 @@ function detectLocale(): Locale {
   } catch {
     /* storage can be blocked */
   }
-  const language = navigator.language.split("-")[0];
-  return LOCALES.find((code) => code.split("-")[0] === language) ?? DEFAULT_LOCALE;
+  for (const tag of navigator.languages) {
+    const language = tag.split("-")[0];
+    const match = LOCALES.find((code) => code.split("-")[0] === language);
+    if (match) return match;
+  }
+  return DEFAULT_LOCALE;
 }
 
 export function I18nProvider({ children }: { children: ReactNode }) {
@@ -42,8 +46,9 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       const messages = await loaders[next]();
       // Drop the result if another language was picked while this one loaded.
       if (requested.current === next) setCatalog({ locale: next, t: messages });
-    } catch {
-      /* offline or stale deploy: stay in the current language */
+    } catch (error) {
+      // Offline or stale deploy: stay in the current language.
+      console.warn(`Could not load the ${next} text`, error);
     }
   }, []);
 

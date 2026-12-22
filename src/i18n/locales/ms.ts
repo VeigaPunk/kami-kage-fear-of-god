@@ -89,7 +89,7 @@ const ms: Messages = {
     leatherCta: "Temui set",
     knitLabel: "Edition 02",
     knitName: "Kami Kage Knit",
-    knitTag: "Mainline",
+    knitTag: "Barisan utama",
     knitMaterial: "Knit kejuruteraan",
     knitDesc:
       "Ekspresi lebih ringan dalam knit monokrom — panel mesh kejuruteraan, bahasa trefoil, dan volum potongan tinggi yang sama untuk pakai harian. DNA tiga jalur, dilembutkan.",
@@ -143,7 +143,7 @@ const ms: Messages = {
     rows: [
       { label: "Model", leather: "Kami Kage Leather", knit: "Kami Kage Knit" },
       {
-        label: "Upper",
+        label: "Bahagian atas",
         leather: "Kulit putih optik full-grain",
         knit: "Knit monokrom kejuruteraan",
       },
@@ -158,7 +158,7 @@ const ms: Messages = {
         knit: "Tali balut silang dengan embos",
       },
       {
-        label: "Midsole",
+        label: "Tapak tengah",
         leather: "Unit sole + udara lutsinar",
         knit: "Unit sole + udara lutsinar",
       },

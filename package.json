@@ -15,8 +15,11 @@
     "build:dev": "vite build --mode development",
     "preview": "vite preview --host 0.0.0.0 --port 8080",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint .",
+    "lint": "eslint . --max-warnings=0",
     "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test scripts/*.test.mjs",
+    "weight": "node scripts/measure-weight.mjs --check",
     "build:pages": "node scripts/build-pages.mjs"
   },
   "dependencies": {
@@ -42,6 +45,7 @@
     "eslint-plugin-react-refresh": "^0.4.20",
     "globals": "^15.15.0",
     "lightningcss": "^1.28.0",
+    "lru-cache": "^11.6.4",
     "nitro": "3.0.260603-beta",
     "playwright": "^1.52.0",
     "prettier": "^3.4.0",

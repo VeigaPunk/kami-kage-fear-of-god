@@ -10,6 +10,9 @@ export function NotFound() {
       id="main"
       className="flex min-h-dvh flex-col items-center justify-center bg-bg-ink px-5 py-24 text-center text-fg-inverse"
     >
+      {/* React moves these two into <head>. */}
+      <title>{`404 — ${t.notFound.title} — Kami Kage`}</title>
+      <meta name="robots" content="noindex" />
       <ThreeStripes tone="dark" size="lg" orientation="diagonal" />
       <p className="mt-8 font-body text-[10px] font-medium uppercase tracking-label text-fg-inverse/65">
         404

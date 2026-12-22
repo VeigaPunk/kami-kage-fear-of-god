@@ -89,7 +89,7 @@ const de: Messages = {
     leatherCta: "Das Set entdecken",
     knitLabel: "Edition 02",
     knitName: "Kami Kage Knit",
-    knitTag: "Mainline",
+    knitTag: "Hauptlinie",
     knitMaterial: "Engineered Knit",
     knitDesc:
       "Ein leichterer Ausdruck in monochromem Knit — engineered Mesh-Panels, Trefoil-Sprache und dasselbe High-Cut-Volumen für den Alltag. Three-Stripes-DNA, weicher gezogen.",
@@ -144,11 +144,11 @@ const de: Messages = {
     tableAria: "Kami-Kage-Spezifikationen",
     spec: "Spez",
     colLeather: "Leder · 三三三",
-    colKnit: "Knit",
+    colKnit: "Strick",
     rows: [
       { label: "Modell", leather: "Kami Kage Leather", knit: "Kami Kage Knit" },
       {
-        label: "Upper",
+        label: "Obermaterial",
         leather: "Full-Grain opticweißes Leder",
         knit: "Engineered monochromer Knit",
       },
@@ -163,7 +163,7 @@ const de: Messages = {
         knit: "Kreuzwickelriemen mit Prägung",
       },
       {
-        label: "Midsole",
+        label: "Zwischensohle",
         leather: "Unit Sole + transluzente Air",
         knit: "Unit Sole + transluzente Air",
       },

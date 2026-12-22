@@ -18,8 +18,14 @@ npm run dev        # http://localhost:8080
 npm run build
 npm run typecheck
 npm run lint
-npm run format     # prettier --write
+npm run format     # prettier --write (format:check only reports)
+npm test           # script tests; needs `npx playwright install chromium`
+npm run weight     # weight budget of the last build:pages; same browser
 ```
+
+`lru-cache` is listed in `devDependencies` only to keep the lockfile valid for
+both npm 10 (Node 22) and npm 11 (Node 24). The deploy workflow installs with
+Node 22.12.0, the oldest version allowed.
 
 Quality gates live in `verifier/` (acceptance criteria + timestamped run logs).
 
@@ -51,6 +57,24 @@ the site into static files and publishes the `gh-pages` branch.
   the hero background. The Runway section plays the full-quality files.
 - Fonts live in `src/assets/fonts` (SIL OFL 1.1). The Noto Serif JP file holds only
   一二三四影火祝融鞄鞋, so a new brand glyph needs a new subset.
+
+## Page weight
+
+First visit to the GitHub Pages build at 1280×800, before scrolling. Uncompressed
+bytes, measured with `node scripts/measure-weight.mjs --json`:
+
+| Build                      | First visit | Reduced motion (no hero film) | Whole site |
+| -------------------------- | ----------- | ----------------------------- | ---------- |
+| `90af25c`, before the diet | 3,722 kB    | 3,722 kB                      | 7,235 kB   |
+| `9082d0e`, after the diet  | 1,678 kB    | 742 kB                        | 9,966 kB   |
+| now                        | 1,608 kB    | 672 kB                        | 9,821 kB   |
+
+A first visit is 57% lighter than before the diet, or 82% with reduced motion. The
+diet commit (`9e467c9`) says 78%; measured this way it was 55%. The whole site grew
+because each picture now ships in several sizes.
+
+`npm run weight` fails when a build exceeds the budget at the top of
+`scripts/measure-weight.mjs`, and the deploy workflow runs it before publishing.
 
 ## Concept
 

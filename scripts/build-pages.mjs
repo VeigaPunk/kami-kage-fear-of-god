@@ -50,12 +50,22 @@ async function render(pathname, expectedStatus = 200) {
     );
     process.exit(1);
   }
-  return html;
+  // The router stamps each route match with the render time. Nothing here has a loader that
+  // could go stale, so drop it: the same source must give the same bytes.
+  return html.replace(/\bu:\d{13}\b/g, "u:0");
 }
 
 console.log("[build-pages] SSR-rendering / …");
 const indexHtml = await render("/");
 const notFoundHtml = await render("/404", 404);
+if ((await render("/")) !== indexHtml) {
+  console.error("[build-pages] two renders of / differ; the build must be reproducible");
+  process.exit(1);
+}
+if (!notFoundHtml.includes('content="noindex"') || notFoundHtml.includes('rel="canonical"')) {
+  console.error("[build-pages] 404 page must be noindex and have no canonical link");
+  process.exit(1);
+}
 
 // Ensure media + assets land in Pages artifact root
 if (existsSync(outDir)) rmSync(outDir, { recursive: true, force: true });
