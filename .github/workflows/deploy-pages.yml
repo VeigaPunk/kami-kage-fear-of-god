@@ -46,10 +46,7 @@ jobs:
           npm test
           npm run weight
 
-      - name: Publish to gh-pages
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: .output/public
-          force_orphan: true
-          cname: ""
+      - name: Publish to gh-pages (no push when nothing changed)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: sh scripts/publish-pages.sh .output/public "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
