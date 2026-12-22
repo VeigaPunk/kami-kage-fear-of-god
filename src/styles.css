@@ -1,28 +1,28 @@
 @import "tailwindcss";
 
-/* Self-hosted (all SIL OFL 1.1) so first paint never waits on a third-party origin. */
+/* JetBrainsMono Nerd Font Mono, NL (no ligatures). Self-hosted (all SIL OFL 1.1) so first paint never waits on a third-party origin. */
 @font-face {
-  font-family: "DM Sans";
-  font-style: normal;
-  font-weight: 100 1000;
-  font-display: swap;
-  src: url("./assets/fonts/dm-sans-latin-opsz-normal.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Cormorant Garamond";
-  font-style: normal;
+  font-family: "JetBrainsMonoNL NFM";
+  src: url("./assets/fonts/jbmono-nl-400.woff2") format("woff2");
   font-weight: 400;
+  font-style: normal;
   font-display: swap;
-  src: url("./assets/fonts/cormorant-garamond-latin-400-normal.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Cormorant Garamond";
+  font-family: "JetBrainsMonoNL NFM";
+  src: url("./assets/fonts/jbmono-nl-400i.woff2") format("woff2");
+  font-weight: 400;
   font-style: italic;
-  font-weight: 400;
   font-display: swap;
-  src: url("./assets/fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrainsMonoNL NFM";
+  src: url("./assets/fonts/jbmono-nl-500.woff2") format("woff2");
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
 }
 
 /* Only the brand glyphs: 一二三四影火祝融鞄鞋. Other CJK copy uses the system serif. */
@@ -50,10 +50,11 @@
   --color-accent: #1a1714;
   --color-accent-fg: #f4f0e8;
 
-  --font-display: "Cormorant Garamond", "Times New Roman", Georgia, serif;
-  --font-cjk: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
-  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-mono: "JetBrainsMonoNL NFM", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-display: var(--font-mono);
+  --font-body: var(--font-mono);
+  /* JetBrains Mono has no CJK glyphs, so those fall through to a CJK face. */
+  --font-cjk: "JetBrainsMonoNL NFM", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
 
   --radius-sm: 0px;
   --radius-md: 0px;
