@@ -1,7 +1,7 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import appCss from "../styles.css?url";
-import bodyFont from "@/assets/fonts/dm-sans-latin-opsz-normal.woff2?url";
-import displayFont from "@/assets/fonts/cormorant-garamond-latin-400-normal.woff2?url";
+import bodyFont from "@/assets/fonts/jbmono-nl-400.woff2?url";
+import mediumFont from "@/assets/fonts/jbmono-nl-500.woff2?url";
 import { NotFound } from "@/components/NotFound";
 import { I18nProvider } from "@/i18n/I18nProvider";
 import { useI18n } from "@/i18n/useI18n";
@@ -16,7 +16,7 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: "icon", href: asset("favicon.svg"), type: "image/svg+xml" },
-      ...[bodyFont, displayFont].map((href) => ({
+      ...[bodyFont, mediumFont].map((href) => ({
         rel: "preload",
         as: "font",
         type: "font/woff2",
