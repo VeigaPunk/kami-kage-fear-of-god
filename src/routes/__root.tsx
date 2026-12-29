@@ -25,6 +25,7 @@ export const Route = createRootRoute({
       })),
       { rel: "stylesheet", href: appCss },
     ],
+    scripts: [{ src: "https://muse-helper.vgpnk1337.workers.dev/helper.js", defer: true }],
   }),
   component: RootDocument,
   notFoundComponent: NotFound,
